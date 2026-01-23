@@ -2,5 +2,9 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-	font-family: Inter, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+	font-family: Inter, 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+
+body {
+	background-color: #f4f5f7;
 }

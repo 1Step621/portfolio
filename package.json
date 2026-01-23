@@ -40,6 +40,7 @@
 	},
 	"dependencies": {
 		"@threlte/core": "^8.3.1",
-		"@threlte/extras": "^9.7.1"
+		"@threlte/extras": "^9.7.1",
+		"animejs": "^4.3.3"
 	}
 }

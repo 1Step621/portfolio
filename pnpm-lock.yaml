@@ -14,6 +14,9 @@ importers:
       '@threlte/extras':
         specifier: ^9.7.1
         version: 9.7.1(@types/three@0.182.0)(svelte@5.48.0)(three@0.182.0)
+      animejs:
+        specifier: ^4.3.3
+        version: 4.3.3
     devDependencies:
       '@eslint/compat':
         specifier: ^1.4.0
@@ -1070,6 +1073,9 @@ packages:
 
   ajv@6.12.6:
     resolution: {integrity: sha512-j3fVLgvTo527anyYyJOGTYJbG+vnnQYvE0m5mmkc1TK+nxAppkCLMIL0aZ4dblVCNoGShhm+kzE4ZUykBoMg4g==}
+
+  animejs@4.3.3:
+    resolution: {integrity: sha512-Yd4NGnGQ3KEjt+u5fPy7Xx2BhiTQOgweTGiefecWIqjRjwi5/QzxhdTtJKr5xxVDzBQVvI3qq7yp0Cp0VfQwYg==}
 
   ansi-styles@4.3.0:
     resolution: {integrity: sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==}
@@ -2712,6 +2718,8 @@ snapshots:
       fast-json-stable-stringify: 2.1.0
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
+
+  animejs@4.3.3: {}
 
   ansi-styles@4.3.0:
     dependencies:
