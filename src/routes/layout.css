@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+:root {
+	font-family: Inter, "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
