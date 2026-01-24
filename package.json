@@ -41,6 +41,9 @@
 	"dependencies": {
 		"@threlte/core": "^8.3.1",
 		"@threlte/extras": "^9.7.1",
-		"animejs": "^4.3.3"
+		"@types/three": "^0.182.0",
+		"animejs": "^4.3.3",
+		"three": "^0.182.0",
+		"three-stdlib": "^2.36.1"
 	}
 }
