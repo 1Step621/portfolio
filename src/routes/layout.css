@@ -9,13 +9,15 @@
 	--color-theme-light: #8daeb8;
 }
 
-body {
-	background-color: #f4f5f7;
+@layer base {
+	body {
+		background-color: #f4f5f7;
+	}
 }
 
 @layer utilities {
 	.text-gradient {
-		background: linear-gradient(180deg, #20444f, #4e7682);
+		background: linear-gradient(90deg, #20444f, #4e7682);
 		-webkit-background-clip: text;
 		background-clip: text;
 		-webkit-text-fill-color: transparent;
