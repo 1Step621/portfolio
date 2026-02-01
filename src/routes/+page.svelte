@@ -6,6 +6,8 @@
 	import { initScrollState } from '$lib/states/scroll.svelte';
 	import { initWindowState } from '$lib/states/window.svelte';
 	import ParallaxShapes from '$lib/components/ParallaxShapes.svelte';
+	import WorkCards from '$lib/components/WorkCards.svelte';
+	import ParallaxBlobs from '$lib/components/ParallaxBlobs.svelte';
 
 	initScrollState();
 	initWindowState();
@@ -134,7 +136,11 @@
 	>
 		<section class="flex flex-col items-center justify-center gap-3">
 			<h1 class="text-6xl font-bold text-white">Works</h1>
+			<WorkCards />
 		</section>
+	</div>
+	<div class="h-0 overflow-visible">
+		<ParallaxBlobs />
 	</div>
 	<div class="flex h-svh flex-col items-center justify-center">
 		<section class="flex flex-col items-center justify-center gap-3">
@@ -199,7 +205,7 @@
 		</section>
 	</div>
 	<footer
-		class="flex h-20 items-center justify-center border-t border-t-slate-300 text-sm text-slate-500"
+		class="flex h-20 items-center justify-center border-t border-t-slate-300 bg-bg text-sm text-slate-500"
 	>
 		&copy; 2026- 1Step621
 	</footer>
