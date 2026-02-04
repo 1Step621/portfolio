@@ -11,7 +11,7 @@
 	$effect(() => {
 		if (!positionAnchor) return;
 		start = positionAnchor.offsetTop;
-		end = positionAnchor.offsetTop + positionAnchor.offsetHeight - 300;
+		end = positionAnchor.offsetTop + positionAnchor.offsetHeight - windowState.height / 2;
 	});
 
 	let maxChars = $derived.by(() => {

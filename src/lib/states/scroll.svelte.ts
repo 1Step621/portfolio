@@ -1,13 +1,14 @@
-import { onDestroy, onMount } from 'svelte';
+import { onMount } from 'svelte';
 
 export let scrollState = $state({
 	raw: 0,
 	smoothed: 0
 });
 
+let animationFrameId: number | undefined = $state();
+
 export const initScrollState = () => {
 	onMount(() => {
-		let animationFrameId: number;
 		const handleScroll = () => {
 			scrollState.raw = window.scrollY;
 		};
@@ -20,7 +21,7 @@ export const initScrollState = () => {
 		const smoothFactor = 0.1;
 		let previousTime = performance.now();
 		const animate = (time: number) => {
-			const deltaTime = time - previousTime;
+			const deltaTime = Math.min(time - previousTime, 100);
 			scrollState.smoothed +=
 				(scrollY - scrollState.smoothed) * smoothFactor * (deltaTime / (1000 / 60));
 			animationFrameId = requestAnimationFrame(animate);
@@ -28,9 +29,9 @@ export const initScrollState = () => {
 		};
 		animate(performance.now());
 
-		onDestroy(() => {
+		return () => {
 			window.removeEventListener('scroll', handleScroll);
-			cancelAnimationFrame(animationFrameId);
-		});
+			cancelAnimationFrame(animationFrameId!);
+		};
 	});
 };

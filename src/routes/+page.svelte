@@ -1,13 +1,14 @@
 <script lang="ts">
-	import Cube from '$lib/components/Cube.svelte';
+	import ApproachingCube from '$lib/components/ApproachingCube.svelte';
 	import { onMount } from 'svelte';
 	import { animate, stagger, splitText, set, svg, onScroll } from 'animejs';
 	import BackgroundCode from '$lib/components/BackgroundCode.svelte';
 	import { initScrollState } from '$lib/states/scroll.svelte';
 	import { initWindowState } from '$lib/states/window.svelte';
 	import ParallaxShapes from '$lib/components/ParallaxShapes.svelte';
+	import FloatingPlus from '$lib/components/FloatingPlus.svelte';
+	import SineWaves from '$lib/components/SineWaves.svelte';
 	import WorkCards from '$lib/components/WorkCards.svelte';
-	import ParallaxBlobs from '$lib/components/ParallaxBlobs.svelte';
 
 	initScrollState();
 	initWindowState();
@@ -21,6 +22,7 @@
 		});
 		await animate(titleChars, {
 			opacity: [0, 1],
+			x: ['20px', '0px'],
 			duration: 750,
 			ease: 'out(3)',
 			delay: stagger(20)
@@ -80,7 +82,9 @@
 </svelte:head>
 
 <div class="flex flex-col items-stretch justify-center">
-	<Cube />
+	<div class="relative overflow-visible">
+		<ApproachingCube />
+	</div>
 	<div class="relative flex h-svh flex-col items-center justify-center">
 		<section
 			class="flex transform-none flex-col items-center justify-center md:transform-[translateY(-20px)]"
@@ -101,7 +105,7 @@
 		</div>
 	</div>
 	<BackgroundCode />
-	<div class="mt-100 flex justify-center p-10" id="visual-guidance">
+	<div class="mt-100 mb-100 flex justify-center p-10" id="visual-guidance">
 		<svg
 			width="115.88mm"
 			height="73.401mm"
@@ -132,20 +136,21 @@
 		</section>
 	</div>
 	<div
-		class="flex h-[130vh] flex-col items-center justify-center bg-theme-dark [clip-path:polygon(0_15vh,100%_0vh,100%_115vh,0_130vh)]"
+		class="flex min-h-[130vh] flex-col items-center justify-center bg-theme-dark py-32 [clip-path:polygon(0_15vh,100%_0vh,100%_calc(100%-15vh),0_100%)]"
 	>
-		<section class="flex flex-col items-center justify-center gap-3">
+		<section class="flex w-full flex-col items-center justify-center gap-8 py-70">
 			<h1 class="text-6xl font-bold text-white">Works</h1>
 			<WorkCards />
 		</section>
 	</div>
 	<div class="h-0 overflow-visible">
-		<ParallaxBlobs />
+		<FloatingPlus />
 	</div>
-	<div class="flex h-svh flex-col items-center justify-center">
-		<section class="flex flex-col items-center justify-center gap-3">
+	<div class="relative flex h-svh flex-col items-center justify-center">
+		<SineWaves />
+		<section class="relative z-10 flex flex-col items-center justify-center gap-3">
 			<div class="contents">
-				<h1 class="text-6xl font-bold">Contact</h1>
+				<h1 class="text-gradient text-6xl font-bold">Contact</h1>
 				<p class="w-130 max-w-lvw px-10 text-center text-lg text-slate-500">
 					この辺にいますのでよろしくどうぞ
 				</p>

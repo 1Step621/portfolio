@@ -23,7 +23,6 @@
 	]);
 </script>
 
-<T.PerspectiveCamera position={[2, 2, 2]} fov={360} />
 <T.AmbientLight intensity={1} color="#4e7682" />
 <T.DirectionalLight position={[5, 5, 5]} intensity={2} color="#8daeb8" />
 

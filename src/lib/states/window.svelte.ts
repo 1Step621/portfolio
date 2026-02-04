@@ -1,4 +1,4 @@
-import { onDestroy, onMount } from 'svelte';
+import { onMount } from 'svelte';
 
 export let windowState = $state({
 	width: 0,
@@ -15,8 +15,8 @@ export const initWindowState = () => {
 		updateWindowState();
 		window.addEventListener('resize', updateWindowState);
 
-		onDestroy(() => {
+		return () => {
 			window.removeEventListener('resize', updateWindowState);
-		});
+		};
 	});
 };
