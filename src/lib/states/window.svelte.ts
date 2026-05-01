@@ -1,6 +1,6 @@
 import { onMount } from 'svelte';
 
-export let windowState = $state({
+export const windowState = $state({
 	width: 0,
 	height: 0
 });

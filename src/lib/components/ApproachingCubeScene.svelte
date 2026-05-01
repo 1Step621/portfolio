@@ -28,9 +28,5 @@
 
 <T.Mesh {position} {rotation}>
 	<T is={RoundedBoxGeometry} args={[1.7, 1.7, 1.7, 8, 1.7 / 3]} />
-	{#await texture then map}
-		<T.MeshToonMaterial {map} />
-	{:catch}
-		<T.MeshToonMaterial color="black" />
-	{/await}
+	<T.MeshToonMaterial {$texture} />
 </T.Mesh>
